@@ -42,7 +42,9 @@ Metadata:
 
 Parameters:
   ParentStackName:
-    Description: Name of the MarkLogic cluster parent stack
+    Description: >-
+      Name of the MarkLogic cluster parent stack. The parent must have EnableDynamicHosts set to true,
+      otherwise the exports this stack imports do not exist.
     Type: String
   AdminUser:
     Description: MarkLogic administrator username for the cluster

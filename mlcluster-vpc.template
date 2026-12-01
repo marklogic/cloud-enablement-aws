@@ -42,6 +42,10 @@ Metadata:
           - AdminPass
           - Licensee
           - LicenseKey
+      - Label:
+          default: "Dynamic Hosts Configuration"
+        Parameters:
+          - EnableDynamicHosts
     ParameterLabels:
       AdminUser:
         default: Admin User
@@ -99,6 +103,8 @@ Metadata:
         default: 'Public Subnet 2 CIDR'
       PublicSubnet3Cidr:
         default: 'Public Subnet 3 CIDR'
+      EnableDynamicHosts:
+        default: Enable Dynamic Hosts
 Parameters:
   # resource configuration
   IAMRole:
@@ -1160,6 +1166,17 @@ Parameters:
     Description: The MarkLogic License Key or 'none'. Provide none/none to choose PAYG version. Provide valid Licensee/Licensekey to choose BYOL version.
     Type: String
     Default: none
+  # dynamic hosts configuration
+  EnableDynamicHosts:
+    Description: >-
+      Set to true only if you will deploy the dynamic hosts stack (ml-dynamichosts.template) against this
+      cluster. It opens TCP ports 9000-9008 for the dynamic host group (multi-zone only) and exports the
+      values that stack imports. Leave false otherwise.
+    Type: String
+    AllowedValues:
+      - 'true'
+      - 'false'
+    Default: 'false'
 Conditions:
   UseLogSNS: !Not [!Equals [!Ref LogSNS, "none"]]
   UseSpot: !Not
@@ -1175,6 +1192,9 @@ Conditions:
   GP3: !Equals [!Ref VolumeType, 'gp3']
   AmazonLinux2023: !Equals [!Ref OSType, "AmazonLinux2023"]
   AmazonLinux2023-Graviton: !Equals [!Ref OSType, "AmazonLinux2023-Graviton"]
+  #Dynamic hosts stack support: gates the 9000-9008 rules and the exports that stack imports.
+  DynamicHostsEnabled: !Equals [!Ref EnableDynamicHosts, 'true']
+  DynamicHostsMultiZone: !And [!Condition DynamicHostsEnabled, !Condition MultiZone]
 Mappings:
   Variable:
     LambdaPackageBucket:
@@ -1689,12 +1709,15 @@ Resources:
           FromPort: '7997'
           ToPort: '7997'
           CidrIp: 0.0.0.0/0
-        - IpProtocol: tcp
-          FromPort: '9000'
-          ToPort: '9008'
-          CidrIp: 0.0.0.0/0
+        - !If
+          - DynamicHostsMultiZone
+          - IpProtocol: tcp
+            FromPort: '9000'
+            ToPort: '9008'
+            CidrIp: 0.0.0.0/0
+          - !Ref 'AWS::NoValue'
   DynamicAlbTargetPortsIngress:
-    Condition: MultiZone
+    Condition: DynamicHostsMultiZone
     Type: 'AWS::EC2::SecurityGroupIngress'
     Properties:
       GroupId: !Ref InstanceSecurityGroup
@@ -2378,17 +2401,19 @@ Outputs:
     Description: Instance Security Group ID
     Value: !Ref InstanceSecurityGroup
   VpcId:
+    Condition: DynamicHostsEnabled
     Description: VPC ID for resources created by dependent stacks
     Value: !GetAtt [VpcStack, Outputs.VpcId]
     Export:
       Name: !Sub ${AWS::StackName}-VpcId
   AlbArn:
-    Condition: MultiZone
+    Condition: DynamicHostsMultiZone
     Description: ARN of the multi-zone Application Load Balancer
     Value: !Ref Alb
     Export:
       Name: !Sub ${AWS::StackName}-AlbArn
   ClusterEndpoint:
+    Condition: DynamicHostsEnabled
     Description: The endpoint URL for the MarkLogic Cluster (DNS name or IP) - Primary endpoint only
     Value: !If 
       - MultiZone
@@ -2401,43 +2426,49 @@ Outputs:
     Export:
       Name: !Sub ${AWS::StackName}-ClusterEndpoint
   SecurityGroupId:
+    Condition: DynamicHostsEnabled
     Description: Security Group ID for Lambda VPC access
     Value: !Ref InstanceSecurityGroup
     Export:
       Name: !Sub ${AWS::StackName}-SecurityGroup
   PrivateSubnet1Id:
+    Condition: DynamicHostsEnabled
     Description: Private Subnet 1 ID for Lambda VPC access
     Value: !GetAtt [VpcStack, Outputs.PrivateSubnet1Id]
     Export:
       Name: !Sub ${AWS::StackName}-PrivateSubnet1
   IsMultiZone:
+    Condition: DynamicHostsEnabled
     Description: Whether the cluster is deployed in MultiZone (true/false)
     Value: !If [MultiZone, 'true', 'false']
     Export:
       Name: !Sub ${AWS::StackName}-IsMultiZone
   PrivateSubnet2Id:
-    Condition: MultiZone
+    Condition: DynamicHostsMultiZone
     Description: Private Subnet 2 ID (AZ2). Only exported for multi-zone deployments.
     Value: !GetAtt [VpcStack, Outputs.PrivateSubnet2Id]
     Export:
       Name: !Sub ${AWS::StackName}-PrivateSubnet2
   PrivateSubnet3Id:
-    Condition: MultiZone
+    Condition: DynamicHostsMultiZone
     Description: Private Subnet 3 ID (AZ3). Only exported for multi-zone deployments.
     Value: !GetAtt [VpcStack, Outputs.PrivateSubnet3Id]
     Export:
       Name: !Sub ${AWS::StackName}-PrivateSubnet3
   NodeAMIId:
+    Condition: DynamicHostsEnabled
     Description: AMI ID used for MarkLogic nodes (PAYG or BYOL, resolved for the deployed region)
     Value: !If [PAYG, !FindInMap [LicenseRegion2AMI, !Ref 'AWS::Region', PAYGAl2023], !FindInMap [LicenseRegion2AMI, !Ref 'AWS::Region', BYOLAl2023]]
     Export:
       Name: !Sub ${AWS::StackName}-NodeAMIId
   KeyName:
+    Condition: DynamicHostsEnabled
     Description: EC2 KeyPair name used for SSH access to MarkLogic nodes
     Value: !Ref KeyName
     Export:
       Name: !Sub ${AWS::StackName}-KeyName
   IAMRole:
+    Condition: DynamicHostsEnabled
     Description: IAM instance profile name attached to MarkLogic nodes
     Value: !Ref IAMRole
     Export:
