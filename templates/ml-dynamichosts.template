@@ -79,7 +79,6 @@ Parameters:
     Description: Number of dynamic MarkLogic nodes to launch via ASG
     Type: Number
     MinValue: '0'
-    MaxValue: '50'
     Default: '0'
   DynamicNodeInstanceType:
     Description: EC2 instance type for dynamic MarkLogic nodes.
@@ -88,9 +87,9 @@ Parameters:
   DynamicNodeVolumeSize:
     Description: Root EBS volume size (GB) for dynamic nodes.
     Type: Number
-    MinValue: '40'
+    MinValue: '10'
     MaxValue: '65536'
-    Default: '40'
+    Default: '10'
   DynamicNodeDataVolumeSize:
     Description: >-
       Data EBS volume size (GB) for dynamic nodes, mounted at /dev/sdf (/var/opt/MarkLogic).

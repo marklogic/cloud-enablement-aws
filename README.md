@@ -62,9 +62,9 @@ Dynamic hosts are created by a separate stack, [`templates/ml-dynamichosts.templ
 | `AdminUser`, `AdminPass` | required | MarkLogic administrator credentials of the cluster. |
 | `DynamicHostGroupName` | required | Name of the MarkLogic group to create for the dynamic hosts. It must start with a letter, contain only letters, numbers and hyphens, and cannot be `Default` (in any capitalization). |
 | `IsMultiZone` | required | `true` if the cluster was deployed with 3 zones, otherwise `false`. Use the value of the cluster stack's `IsMultiZone` output. |
-| `DynamicNodesCount` | `0` | Number of dynamic nodes to run (0 to 50). Update the dynamic hosts stack with a new value to scale out or in. |
+| `DynamicNodesCount` | `0` | Number of dynamic nodes to run (0 or more). Update the dynamic hosts stack with a new value to scale out or in. |
 | `DynamicNodeInstanceType` | `r5.4xlarge` | EC2 instance type of the dynamic nodes. Use an x86_64 instance type. |
-| `DynamicNodeVolumeSize` | `40` | Root volume size in GB. |
+| `DynamicNodeVolumeSize` | `10` | Root volume size in GB. |
 | `DynamicNodeDataVolumeSize` | `10` | Data volume (`/var/opt/MarkLogic`) size in GB. |
 
 ## Additional Notes
