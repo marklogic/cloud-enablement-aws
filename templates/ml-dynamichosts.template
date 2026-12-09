@@ -81,9 +81,10 @@ Parameters:
     MinValue: '0'
     Default: '0'
   DynamicNodeInstanceType:
-    Description: EC2 instance type for dynamic MarkLogic nodes.
+    Description: >-
+      EC2 instance type for dynamic MarkLogic nodes. It must match the architecture of the AMI used by
+      the parent cluster stack: x86_64 for AmazonLinux2023, arm64 (Graviton) for AmazonLinux2023-Graviton.
     Type: String
-    Default: r5.4xlarge
   DynamicNodeVolumeSize:
     Description: Root EBS volume size (GB) for dynamic nodes.
     Type: Number
