@@ -39,6 +39,34 @@ This directory contains master templates, sub-templates and other resources that
 - [MarkLogic Server on AWS Guide](http://docs.marklogic.com/guide/ec2)
 - [MarkLogic on AWS](https://developer.marklogic.com/products/cloud/aws)  
 
+## Dynamic Hosts
+
+Starting with MarkLogic 12.1.1, the MarkLogic CloudFormation Templates support [dynamic hosts](https://docs.progress.com/bundle/marklogic-server-administrate-12/page/topics/dynamic-hosts.html). Dynamic hosts are e-nodes that you can add when the transaction volume is heavy and remove when it drops. They do not store data.
+
+Dynamic hosts are created by a separate stack, [`templates/ml-dynamichosts.template`](templates/ml-dynamichosts.template), on top of a MarkLogic cluster stack:
+
+1. Deploy the cluster stack with the 12.1.1 `mlcluster-vpc.template` or `mlcluster.template` and set `EnableDynamicHosts` to `true`. Earlier templates do not have this parameter.
+2. Deploy the dynamic hosts stack in the same account and region, with `ParentStackName` set to the name of the cluster stack.
+
+### Cluster stack parameter
+
+| Parameter | Default | Description |
+| -- | -- | -- |
+| `EnableDynamicHosts` | `false` | Set to `true` only if you will deploy the dynamic hosts stack against this cluster. On multi-zone clusters, it also opens ports 9000-9008 on the load balancer for the dynamic hosts. |
+
+### Dynamic hosts stack parameters
+
+| Parameter | Default | Description |
+| -- | -- | -- |
+| `ParentStackName` | required | Name of the cluster stack, which must have `EnableDynamicHosts` set to `true`. |
+| `AdminUser`, `AdminPass` | required | MarkLogic administrator credentials of the cluster. |
+| `DynamicHostGroupName` | required | Name of the MarkLogic group to create for the dynamic hosts. It must start with a letter, contain only letters, numbers and hyphens, and cannot be `Default` (in any capitalization). |
+| `IsMultiZone` | required | `true` if the cluster was deployed with 3 zones, otherwise `false`. Use the value of the cluster stack's `IsMultiZone` output. |
+| `DynamicNodesCount` | `0` | Number of dynamic nodes to run (0 to 50). Update the dynamic hosts stack with a new value to scale out or in. |
+| `DynamicNodeInstanceType` | `r5.4xlarge` | EC2 instance type of the dynamic nodes. Use an x86_64 instance type. |
+| `DynamicNodeVolumeSize` | `40` | Root volume size in GB. |
+| `DynamicNodeDataVolumeSize` | `10` | Data volume (`/var/opt/MarkLogic`) size in GB. |
+
 ## Additional Notes
 ### AWS Graviton support in the MarkLogic CloudFormation Templates:
 
