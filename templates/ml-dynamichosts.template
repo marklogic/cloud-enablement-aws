@@ -88,9 +88,10 @@ Parameters:
   DynamicNodeVolumeSize:
     Description: Root EBS volume size (GB) for dynamic nodes.
     Type: Number
-    MinValue: '10'
+    # Root volume holds the 32 GB swap set in UserData plus at least 8 GB reserved for the OS.
+    MinValue: '40'
     MaxValue: '65536'
-    Default: '10'
+    Default: '40'
   DynamicNodeDataVolumeSize:
     Description: >-
       Data EBS volume size (GB) for dynamic nodes, mounted at /dev/sdf (/var/opt/MarkLogic).
