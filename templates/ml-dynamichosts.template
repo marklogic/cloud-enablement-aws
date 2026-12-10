@@ -79,15 +79,16 @@ Parameters:
     Description: Number of dynamic MarkLogic nodes to launch via ASG
     Type: Number
     MinValue: '0'
-    MaxValue: '50'
     Default: '0'
   DynamicNodeInstanceType:
-    Description: EC2 instance type for dynamic MarkLogic nodes.
+    Description: >-
+      EC2 instance type for dynamic MarkLogic nodes. It must match the architecture of the AMI used by
+      the parent cluster stack: x86_64 for AmazonLinux2023, arm64 (Graviton) for AmazonLinux2023-Graviton.
     Type: String
-    Default: r5.4xlarge
   DynamicNodeVolumeSize:
     Description: Root EBS volume size (GB) for dynamic nodes.
     Type: Number
+    # Root volume holds the 32 GB swap set in UserData plus at least 8 GB reserved for the OS.
     MinValue: '40'
     MaxValue: '65536'
     Default: '40'

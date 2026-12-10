@@ -2470,8 +2470,11 @@ Outputs:
       Name: !Sub ${AWS::StackName}-PrivateSubnet3
   NodeAMIId:
     Condition: DynamicHostsEnabled
-    Description: AMI ID used for MarkLogic nodes (PAYG or BYOL, resolved for the deployed region)
-    Value: !If [PAYG, !FindInMap [LicenseRegion2AMI, !Ref 'AWS::Region', PAYGAl2023], !FindInMap [LicenseRegion2AMI, !Ref 'AWS::Region', BYOLAl2023]]
+    Description: AMI ID used for MarkLogic nodes (PAYG or BYOL, based on OSType, resolved for the deployed region)
+    Value: !If
+      - AmazonLinux2023
+      - !If [PAYG, !FindInMap [LicenseRegion2AMI, !Ref 'AWS::Region', PAYGAl2023], !FindInMap [LicenseRegion2AMI, !Ref 'AWS::Region', BYOLAl2023]]
+      - !If [PAYG, !FindInMap [LicenseRegion2AMI, !Ref 'AWS::Region', PAYGGraviton], !FindInMap [LicenseRegion2AMI, !Ref 'AWS::Region', BYOLGraviton]]
     Export:
       Name: !Sub ${AWS::StackName}-NodeAMIId
   KeyName:
