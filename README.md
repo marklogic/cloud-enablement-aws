@@ -46,7 +46,7 @@ Starting with MarkLogic 12.1.1, the MarkLogic CloudFormation Templates support [
 Dynamic hosts are created by a separate stack, [`templates/ml-dynamichosts.template`](templates/ml-dynamichosts.template), on top of a MarkLogic cluster stack:
 
 1. Deploy the cluster stack with the 12.1.1 `mlcluster-vpc.template` or `mlcluster.template` and set `EnableDynamicHosts` to `true`. Earlier templates do not have this parameter.
-2. Deploy the dynamic hosts stack in the same account and region, with `ParentStackName` should be set to the name of the cluster stack.
+2. Deploy the dynamic hosts stack in the same account and region, with `ParentStackName` set to the name of the cluster stack.
 
 ### Cluster stack parameter
 
@@ -61,7 +61,7 @@ Dynamic hosts are created by a separate stack, [`templates/ml-dynamichosts.templ
 | `ParentStackName` | required | Name of the cluster stack.  `EnableDynamicHosts` must be set to `true`. |
 | `AdminUser`, `AdminPass` | required | MarkLogic administrator credentials of the cluster. |
 | `DynamicHostGroupName` | required | Name of the MarkLogic group to create for the dynamic hosts. It must start with a letter, contain only letters, numbers and hyphens, and cannot be `Default` (with any capitalization). |
-| `IsMultiZone` | required | `true` if the cluster was deployed with 3 zones, otherwise `false`. Use the value of the parentcluster stack's `IsMultiZone` output. |
+| `IsMultiZone` | required | `true` if the cluster was deployed with 3 zones, otherwise `false`. Use the value of the parent cluster stack's `IsMultiZone` output. |
 | `DynamicNodesCount` | `0` | Number of dynamic nodes to run (0 or more). Update the dynamic hosts stack with a new value to scale out or in. |
 | `DynamicNodeInstanceType` | required | EC2 instance type of the dynamic nodes. It must match the architecture of the AMI used by the cluster stack: an x86_64 type for `AmazonLinux2023`, or a Graviton (arm64) type for `AmazonLinux2023-Graviton` (the cluster stack's `OSType`). |
 | `DynamicNodeVolumeSize` | `40` | Root volume size in GB. The minimum is `40`: the root volume holds the 32 GB swap plus at least 8 GB for the OS. |
