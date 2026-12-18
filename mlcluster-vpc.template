@@ -1,8 +1,8 @@
 AWSTemplateFormatVersion: 2010-09-09
 Description: Deploy a MarkLogic Cluster on AWS with a new VPC
 Metadata:
-  version: 11.3.7
-  binary: MarkLogic-11.3.7
+  version: 11.3.8
+  binary: MarkLogic-11.3.8
   AWS::CloudFormation::Interface:
     ParameterGroups:
       - Label:
@@ -1218,83 +1218,83 @@ Mappings:
     TemplateUrl:
       base: 'https://s3.amazonaws.com/marklogic-db-template-releases'
     S3Directory:
-      base: '11.3.7'
+      base: '11.3.8'
   LicenseRegion2AMI:
     us-east-1:
-      EnterpriseAl2023: ami-059a2268eb911b75e
-      BYOLAl2023: ami-00acd191519e44260
-      EnterpriseGraviton: ami-04445ab9fd6382794
-      BYOLGraviton: ami-002d6e5319dd5252f
+      EnterpriseAl2023: ami-0565ee2044013f9b7
+      BYOLAl2023: ami-077e8186054c16db7
+      EnterpriseGraviton: ami-027fa74abf774adea
+      BYOLGraviton: ami-05082fc38ead4b732
     us-east-2:
-      EnterpriseAl2023: ami-0a2368d357871ed50
-      BYOLAl2023: ami-0c4f1f0377ff65a83
-      EnterpriseGraviton: ami-01b7967b673cc2f15
-      BYOLGraviton: ami-0c087052412b8cf1a
+      EnterpriseAl2023: ami-0601489bd122e741d
+      BYOLAl2023: ami-01cd5414d84f60bf6
+      EnterpriseGraviton: ami-0e9329db36af2724f
+      BYOLGraviton: ami-0ed15729a51fede3b
     us-west-1:
-      EnterpriseAl2023: ami-0a6307224fbe6f9ac
-      BYOLAl2023: ami-05d8f40c60caf1e45
-      EnterpriseGraviton: ami-060a9006bcbfc40e3
-      BYOLGraviton: ami-0c5fc7db9064d1eaa
+      EnterpriseAl2023: ami-027f5501d826db12e
+      BYOLAl2023: ami-0f319224ba2b4c54b
+      EnterpriseGraviton: ami-04433966cba97176e
+      BYOLGraviton: ami-0a388c0613b25a1a2
     us-west-2:
-      EnterpriseAl2023: ami-0ef39e95be2c31485
-      BYOLAl2023: ami-01667b0918df6e1f6
-      EnterpriseGraviton: ami-0aeea8300d3bc420f
-      BYOLGraviton: ami-057fda49e78e09f84
+      EnterpriseAl2023: ami-0785c041e1a595428
+      BYOLAl2023: ami-069c523df42694133
+      EnterpriseGraviton: ami-0779f60c76e040c51
+      BYOLGraviton: ami-0d68a0fbe6fe9ebe1
     eu-central-1:
-      EnterpriseAl2023: ami-00aab571fbf5c68b1
-      BYOLAl2023: ami-0016e2ac3bb624fb6
-      EnterpriseGraviton: ami-00a656a56acf441ae
-      BYOLGraviton: ami-0d9e45611084fb63b
+      EnterpriseAl2023: ami-05ca5bf1224fc30db
+      BYOLAl2023: ami-0d13c80ee5336475d
+      EnterpriseGraviton: ami-0c6d0975e4999ebc2
+      BYOLGraviton: ami-09fb10c177bc8f8ff
     eu-west-1:
-      EnterpriseAl2023: ami-07c5be92f3c87ae39
-      BYOLAl2023: ami-01d713fb0d2180918
-      EnterpriseGraviton: ami-0c5af56c2b700d020
-      BYOLGraviton: ami-09252d8e73d6148e7
+      EnterpriseAl2023: ami-0168ba3231621c962
+      BYOLAl2023: ami-00fd2ee6f9c8d1fb7
+      EnterpriseGraviton: ami-04ba1fe2834a479e7
+      BYOLGraviton: ami-0ec5878c17342dec1
     ap-south-1:
-      EnterpriseAl2023: ami-0db8d26fff427afec
-      BYOLAl2023: ami-0d4bb2f44c507f159
-      EnterpriseGraviton: ami-017744e8af2b556cd
-      BYOLGraviton: ami-0c610fbfd2c0a9e60
+      EnterpriseAl2023: ami-0d8dbd7e81fa8b08b
+      BYOLAl2023: ami-0fbfd855fab89b612
+      EnterpriseGraviton: ami-0b2552633d73ddc22
+      BYOLGraviton: ami-01fbbc4cc9bee19d7
     ap-southeast-1:
-      EnterpriseAl2023: ami-09e82bd3c8b3fdf72
-      BYOLAl2023: ami-0181f606fb87ac71f
-      EnterpriseGraviton: ami-00db927553612d3fc
-      BYOLGraviton: ami-00c0299564d75c446
+      EnterpriseAl2023: ami-0cedbfb67b8b5bb06
+      BYOLAl2023: ami-002971560d6b1c0b3
+      EnterpriseGraviton: ami-008b5f972d013a739
+      BYOLGraviton: ami-07fa929d54d2498c9
     ap-southeast-2:
-      EnterpriseAl2023: ami-0ff1daa7bbe512b99
-      BYOLAl2023: ami-05e8ee5977892b502
-      EnterpriseGraviton: ami-0c6b5df02de39305d
-      BYOLGraviton: ami-08e93d63b9fd0d39e
+      EnterpriseAl2023: ami-047b2c52db9e98cce
+      BYOLAl2023: ami-03efca48ff189d9fe
+      EnterpriseGraviton: ami-0dd2fea1dfab94ce4
+      BYOLGraviton: ami-0fb4dd287c8930ed0
     ap-northeast-1:
-      EnterpriseAl2023: ami-06ba2aeaefa6c36fd
-      BYOLAl2023: ami-07279d8ab053c3fd0
-      EnterpriseGraviton: ami-0ed8e5d5439d9de30
-      BYOLGraviton: ami-087d10cd8e4e634a1
+      EnterpriseAl2023: ami-03784a1775d002ec2
+      BYOLAl2023: ami-0504fc91b20899e4b
+      EnterpriseGraviton: ami-02c2c6d44b0d026b2
+      BYOLGraviton: ami-047dea1ff19997ce0
     ap-northeast-2:
-      EnterpriseAl2023: ami-0f84cc57ff033b131
-      BYOLAl2023: ami-05b0e3dae24a59bd1
-      EnterpriseGraviton: ami-0c98b9b180e889971
-      BYOLGraviton: ami-06eb6883f4d19f9f8
+      EnterpriseAl2023: ami-058a365ea10c53219
+      BYOLAl2023: ami-04c018951d46d2952
+      EnterpriseGraviton: ami-080bdaae81ca81dcb
+      BYOLGraviton: ami-0796d3a8960f9c678
     sa-east-1:
-      EnterpriseAl2023: ami-027eca1146a839c34
-      BYOLAl2023: ami-075d8dfa916c91548
-      EnterpriseGraviton: ami-0af59249b86f1daed
-      BYOLGraviton: ami-04d9281eadab1ba79
+      EnterpriseAl2023: ami-0bbe02b1ab22c2662
+      BYOLAl2023: ami-034e76a12b5459087
+      EnterpriseGraviton: ami-0c3df0f1273d6842e
+      BYOLGraviton: ami-0e365108c9c5a8d4d
     eu-west-2:
-      EnterpriseAl2023: ami-05d9a2756be61bfed
-      BYOLAl2023: ami-0867e75a395ae3964
-      EnterpriseGraviton: ami-055801c828d76045d
-      BYOLGraviton: ami-0f23b78299413a3f1
+      EnterpriseAl2023: ami-00c61dc4232c55c22
+      BYOLAl2023: ami-0577bb3b57343117d
+      EnterpriseGraviton: ami-00c79c89ccb78021e
+      BYOLGraviton: ami-02ae116fd2d51e754
     ca-central-1:
-      EnterpriseAl2023: ami-05c10e74b6a8792d4
-      BYOLAl2023: ami-098001a78cc922908
-      EnterpriseGraviton: ami-0fc054bd55b44b78f
-      BYOLGraviton: ami-06a4d5e235ae12fc0
+      EnterpriseAl2023: ami-0ad5e6820868676a5
+      BYOLAl2023: ami-0435550067d9224b2
+      EnterpriseGraviton: ami-0be34352173c5a9d6
+      BYOLGraviton: ami-0c2e0f3838fd05a4b
     eu-west-3:
-      EnterpriseAl2023: ami-0f3214f41a2acaa94
-      BYOLAl2023: ami-0eb1f7cefed8a7b03
-      EnterpriseGraviton: ami-0305e113446453bcb
-      BYOLGraviton: ami-005f1e9e524159844
+      EnterpriseAl2023: ami-08e1d4f7e7be11896
+      BYOLAl2023: ami-00e6b4eb16a0317f9
+      EnterpriseGraviton: ami-09d7c79c5adcac4f3
+      BYOLGraviton: ami-0e2fce41e8a2a7031
 Resources:
   VpcStack:
     Type: AWS::CloudFormation::Stack
